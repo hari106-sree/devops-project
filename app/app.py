@@ -3,7 +3,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "<h1>Hello from my DevOps project! v1</h1>"
+    return "<h1>Hello from my DevOps project! v2</h1>"
 
 @app.route("/health")
 def health():
