@@ -27,5 +27,14 @@ pipeline {
                 sh 'docker push $ECR_REPO:latest'
             }
         }
+
+        stage('Deploy to EKS') {
+            steps {
+                sh 'aws eks update-kubeconfig --name devops-eks --region $AWS_REGION'
+                sh 'kubectl apply -f k8s/'
+                sh 'kubectl set image deployment/myapp myapp=$ECR_REPO:$IMAGE_TAG'
+                sh 'kubectl rollout status deployment/myapp --timeout=180s'
+            }
+        }
     }
 }
